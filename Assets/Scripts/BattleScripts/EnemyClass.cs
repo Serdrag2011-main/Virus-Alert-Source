@@ -19,16 +19,13 @@ public class attackInfo
     public int priority = 0;
 }
 
-public class charInfo
+public class EnemyClass : MonoBehaviour
 {
+
     public string enemyName;
     public float health;
     public Sprite sprite;
     public attackInfo[] attacks;
-}
-
-public class EnemyClass : MonoBehaviour
-{
 
     public CameraHandlerScript chScript;
 

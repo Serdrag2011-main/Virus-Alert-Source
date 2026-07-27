@@ -3,6 +3,8 @@ using UnityEngine;
 public enum Roles
 {
     None,
+    Player,
+    Skullware,
     Normal,
     Wizard,
     Tank,

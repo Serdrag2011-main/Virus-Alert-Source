@@ -7,13 +7,17 @@ public class PlayerMovementScript : MonoBehaviour
     public Roles playerRole;
 
     private float h;
-    private float moveSpeed = 10f;
-    private float jumpPower = 8f;
+    private float moveSpeed = 5f;
+    private float jumpPower = 4f;
     private bool facingRight = true;
+    private bool doubleJumpPossible = true;
+    private bool isWallJumping = false;
 
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Transform grndCheck;
     [SerializeField] private LayerMask grndLayer;
+    [SerializeField] private Transform wallCheck;
+    [SerializeField] private LayerMask wallLayer;
 
     public CameraHandlerScript camsHandler;
 
@@ -26,24 +30,56 @@ public class PlayerMovementScript : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpPower);
             print("Jumped");
         }
-
-        if (Input.GetButtonUp("Jump") && rb.linearVelocity.y > 0f)
+        else if (Input.GetButtonDown("Jump") && !IsGrounded() && doubleJumpPossible && !IsBesideAWall())
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * 0.5f);
-            print("Falling");
+            doubleJumpPossible = false;
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpPower);
+            print("Double-Jumped");
+        }
+        else if (Input.GetButtonDown("Jump") && !IsGrounded() && IsBesideAWall())
+        {
+            StartCoroutine(WallJump());
+        }
+
+        //if (Input.GetButtonUp("Jump") && rb.linearVelocity.y > 0f && !isWallJumping)
+        //{
+        //    rb.linearVelocity = new Vector2(rb.linearVelocity.x / 2, rb.linearVelocity.y * 0.5f);
+        //    print("Falling");
+        //}
+
+        if (IsGrounded())
+        {
+            doubleJumpPossible = true;
         }
 
         Flip();
     }
 
+    private IEnumerator WallJump()
+    {
+        isWallJumping = true;
+        rb.linearVelocity = new Vector2(-2, jumpPower);
+        print("Wall-Jumped");
+        yield return new WaitForSeconds(1f);
+        isWallJumping = false;
+    }
+
     void FixedUpdate()
     {
-        rb.linearVelocity = new Vector2(h * moveSpeed, rb.linearVelocity.y);
+        if (isWallJumping == false)
+        {
+            rb.linearVelocity = new Vector2(h * moveSpeed, rb.linearVelocity.y);
+        }
     }
 
     private bool IsGrounded()
     {
         return Physics2D.OverlapCircle(grndCheck.position, 0.2f, grndLayer);
+    }
+
+    private bool IsBesideAWall()
+    {
+        return Physics2D.OverlapCircle(wallCheck.position, 0.2f, wallLayer);
     }
 
     private void Flip()

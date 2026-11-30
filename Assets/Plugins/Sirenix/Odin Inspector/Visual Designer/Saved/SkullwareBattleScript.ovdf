@@ -1,0 +1,70 @@
+OVDF v1.1
+SkullwareBattleScript, Assembly-CSharp
+MetaGuid:240409f6761cdd341b73578bd9fa12f3
+
+# $9aYLqNieJd8ZSqEEXaKPBG
+Position: $Lb5ZbnULsV6RdPMdUHEA2W:2
++ [Sirenix.OdinInspector.TabGroupAttribute]
+
+# $MAiVqofsqfhPG1PHYEcxaU
+Position: $9aYLqNieJd8ZSqEEXaKPBG:0
++ [Sirenix.OdinInspector.TabGroupAttribute+TabSubGroupAttribute]
+	GroupName = "Info"
+
+# $KHVEpq1z7dcCmrLrMDxSrL
+Position: $9aYLqNieJd8ZSqEEXaKPBG:2
++ [Sirenix.OdinInspector.TabGroupAttribute+TabSubGroupAttribute]
+	GroupName = "References"
+
+# $Lb5ZbnULsV6RdPMdUHEA2W
+Position: $root:5
++ [Sirenix.OdinInspector.HorizontalGroupAttribute]
+
+# $717JSkvByHUnddbs87QtAN
+Position: $KHVEpq1z7dcCmrLrMDxSrL:0
++ [Sirenix.OdinInspector.BoxGroupAttribute]
+	GroupName = "Misc."
+
+# $CSbwJ3HRh3UkiUJkqq8riL
+Position: $KHVEpq1z7dcCmrLrMDxSrL:1
++ [Sirenix.OdinInspector.BoxGroupAttribute]
+	GroupName = "Scripts"
+
+# chScript
+Position: $CSbwJ3HRh3UkiUJkqq8riL:0
+
+# thScript
+Position: $CSbwJ3HRh3UkiUJkqq8riL:1
+
+# playerRolesScripts
+Position: $CSbwJ3HRh3UkiUJkqq8riL:2
+
+# attacks
+Position: $MAiVqofsqfhPG1PHYEcxaU:4
+
+# healthbarPercentage
+Position: $MAiVqofsqfhPG1PHYEcxaU:3
+
+# actualHealth
+Position: $MAiVqofsqfhPG1PHYEcxaU:2
+
+# healthbar
+Position: $717JSkvByHUnddbs87QtAN:0
+
+# healthbarSize
+Position: $MAiVqofsqfhPG1PHYEcxaU:1
+
+# health
+Position: $MAiVqofsqfhPG1PHYEcxaU:0
+
+# spRenderer
+Position: $717JSkvByHUnddbs87QtAN:1
+
+# sprite
+Position: $Lb5ZbnULsV6RdPMdUHEA2W:0
++ [Sirenix.OdinInspector.ImageAttribute]
+	FitToAvailableWidth = True
+	FilterMode = Point
+	Width = 240
+	Height = 240
+	DrawProperty = False

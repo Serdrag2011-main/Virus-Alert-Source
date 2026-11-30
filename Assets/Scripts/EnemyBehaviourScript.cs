@@ -14,6 +14,13 @@ public class EnemyBehaviourScript : MonoBehaviour
     public PlayerMovementScript pmScript;
     public PlayerBattleInfoHandler pbiHandler;
 
+    [SerializeField] private bool facingRight = true;
+    
+    [SerializeField] private Rigidbody2D rb;
+    [SerializeField] private Transform grndCheck;
+    [SerializeField] private LayerMask grndLayer;
+    [SerializeField] private LayerMask wallLayer;
+
     public bool playerCollided = false;
     public float actualPos = 0;
     public bool playerSpotted = false;
@@ -22,7 +29,7 @@ public class EnemyBehaviourScript : MonoBehaviour
     void Start()
     {
         sRenderer = GetComponent<SpriteRenderer>();
-        StartCoroutine(MovementLoop());
+        //StartCoroutine(MovementLoop());
     }
 
     void OnCollisionEnter2D(Collision2D coll)
@@ -39,54 +46,42 @@ public class EnemyBehaviourScript : MonoBehaviour
         }
     }
 
-    IEnumerator MovementLoop()
+    private bool IsGrounded()
     {
-        while (playerSpotted == false)
+        return Physics2D.OverlapCircle(grndCheck.position, 0.2f, grndLayer);
+    }
+    
+    private void Flip()
+    {
+        if (facingRight || !facingRight)
         {
-            float distance = 0;
-            while (actualPos <= movementTime && playerSpotted == false && camsHandler.actualCam == 1)
-            {
-                transform.rotation = Quaternion.Euler(0, 180, 0);
-                transform.Translate(Vector3.right * moveSpeed * Time.deltaTime);
-                actualPos++;
-                distance = Vector3.Distance(player.transform.position, transform.position);
-                if (distance <= 3)
-                {
-                    playerSpotted = true;
-                }
-                yield return new WaitForSeconds(0.0000001f);
-            }
-            while (actualPos >= -movementTime && playerSpotted == false && camsHandler.actualCam == 1)
-            {
-                transform.rotation = Quaternion.Euler(0, 0, 0);
-                transform.Translate(Vector3.right * moveSpeed * Time.deltaTime);
-                actualPos--;
-                distance = Vector3.Distance(player.transform.position, transform.position);
-                if (distance <= spotRange)
-                {
-                    playerSpotted = true;
-                }
-                yield return new WaitForSeconds(0.0000001f);
-            }
-            yield return null;
+            facingRight = !facingRight;
+            Vector3 localScale = transform.localScale;
+            localScale.x *= -1f;
+            transform.localScale = localScale;
         }
-        if (player.transform.position.x < transform.position.x)
+    }
+
+    private bool IsBesideAWall()
+    {
+        return Physics2D.OverlapCircle(grndCheck.position, 0.2f, wallLayer);
+    }
+    
+    void FixedUpdate()
+    {
+        
+        if (facingRight == true)
         {
-            while (player.transform.position.x <= transform.position.x && playerCollided == false && camsHandler.actualCam == 1)
-            {
-                transform.rotation = Quaternion.Euler(0, 180, 0);
-                transform.Translate(Vector3.right * moveSpeed * Time.deltaTime);
-                yield return new WaitForSeconds(0.0000001f);
-            }
+            rb.linearVelocity = new Vector2(1 * moveSpeed, rb.linearVelocity.y);
         }
-        else if  (player.transform.position.x > transform.position.x)
+        else if (facingRight == false)
         {
-            while (player.transform.position.x >= transform.position.x && playerCollided == false && camsHandler.actualCam == 1)
-            {
-                transform.rotation = Quaternion.Euler(0, 0, 0);
-                transform.Translate(Vector3.right * moveSpeed * Time.deltaTime);
-                yield return new WaitForSeconds(0.0000001f);
-            }
+            rb.linearVelocity = new Vector2(-1 * moveSpeed, rb.linearVelocity.y);
+        }
+        
+        if (!IsGrounded() || IsBesideAWall())
+        {
+            Flip();
         }
     }
 }

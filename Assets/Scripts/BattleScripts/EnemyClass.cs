@@ -1,26 +1,8 @@
 using UnityEngine;
 
-public enum attackTypes
-{
-    Physic,
-    Ranged,
-    Heal,
-    Defend
-}
-
-
-[System.Serializable]
-public class attackInfo
-{
-    public string attackName;
-    public int damage;
-    public attackTypes type;
-    [Range(-2, 2)]
-    public int priority = 0;
-}
-
 public class EnemyClass : MonoBehaviour
 {
+
 
     public string enemyName;
     public float health;
@@ -33,8 +15,6 @@ public class EnemyClass : MonoBehaviour
 
     public float healthbarPercentage;
     public float actualHealth;
-
-    public PlayerClass[] playerRolesScripts;
 
     public RectTransform healthbar;
     public float healthbarSize;

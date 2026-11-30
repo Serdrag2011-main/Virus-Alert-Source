@@ -7,8 +7,8 @@ public class PlayerMovementScript : MonoBehaviour
     public Roles playerRole;
 
     private float h;
-    private float moveSpeed = 5f;
-    private float jumpPower = 4f;
+    [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float jumpPower = 10f;
     private bool facingRight = true;
     private bool doubleJumpPossible = true;
     private bool isWallJumping = false;
@@ -33,7 +33,7 @@ public class PlayerMovementScript : MonoBehaviour
         else if (Input.GetButtonDown("Jump") && !IsGrounded() && doubleJumpPossible && !IsBesideAWall())
         {
             doubleJumpPossible = false;
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpPower);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpPower * 0.75f);
             print("Double-Jumped");
         }
         else if (Input.GetButtonDown("Jump") && !IsGrounded() && IsBesideAWall())
@@ -58,15 +58,22 @@ public class PlayerMovementScript : MonoBehaviour
     private IEnumerator WallJump()
     {
         isWallJumping = true;
-        rb.linearVelocity = new Vector2(-2, jumpPower);
+        if (facingRight)
+        { 
+            rb.linearVelocity = new Vector2(-2, jumpPower);
+        }
+        else if (!facingRight)
+        {
+            rb.linearVelocity = new Vector2(2, jumpPower);
+        }
         print("Wall-Jumped");
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(0.5f);
         isWallJumping = false;
     }
 
     void FixedUpdate()
     {
-        if (isWallJumping == false)
+        if (isWallJumping == false && !IsBesideAWall())
         {
             rb.linearVelocity = new Vector2(h * moveSpeed, rb.linearVelocity.y);
         }
